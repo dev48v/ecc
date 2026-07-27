@@ -1,0 +1,12 @@
+{
+  "name": "guard-destructive-bash",
+  "description": "Blocks irreversible shell commands (recursive force deletes, hard resets, force pushes, disk writes) before they run, and explains the reversible alternative.",
+  "events": [
+    {
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "script": "guard.js",
+      "blocking": true
+    }
+  ]
+}

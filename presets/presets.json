@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "presets": {
+    "minimal": {
+      "description": "Rules only. Smallest context cost; use when the harness is already configured and you only want shared conventions.",
+      "bundles": ["core-rules", "git-rules"]
+    },
+    "standard": {
+      "description": "Rules, planning, and the test-first plus verification workflow. The default for day-to-day engineering.",
+      "bundles": ["core-rules", "git-rules", "planning", "quality-workflow"]
+    },
+    "review": {
+      "description": "Standard plus the reviewer and test-writer agents and the security review skill.",
+      "bundles": ["core-rules", "git-rules", "planning", "quality-workflow", "review-crew", "security"]
+    },
+    "full": {
+      "description": "Everything, including safety hooks and MCP defaults. Highest context cost.",
+      "bundles": [
+        "core-rules",
+        "git-rules",
+        "planning",
+        "quality-workflow",
+        "review-crew",
+        "security",
+        "safety-hooks",
+        "mcp-defaults"
+      ]
+    }
+  }
+}

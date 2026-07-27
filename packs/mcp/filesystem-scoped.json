@@ -1,0 +1,13 @@
+{
+  "name": "filesystem-scoped",
+  "description": "Filesystem MCP server pinned to one project directory. Scoped on purpose: an unbounded filesystem server hands an agent the whole disk.",
+  "server": {
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-filesystem", "${ECC_PROJECT_ROOT}"],
+    "env": {}
+  },
+  "notes": [
+    "ECC_PROJECT_ROOT is substituted by the harness, not by this file.",
+    "Add a second entry rather than widening this one when another directory is needed - two narrow scopes are auditable, one broad scope is not."
+  ]
+}

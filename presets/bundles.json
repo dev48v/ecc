@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "bundles": [
+    {
+      "id": "core-rules",
+      "title": "Core rules",
+      "description": "Baseline engineering conventions and input-handling rules. Everything else assumes these are present.",
+      "targets": ["claude", "claude-project", "codex", "cursor", "opencode", "gemini", "zed"],
+      "packs": ["rule/engineering-baseline", "rule/untrusted-input"],
+      "default": true,
+      "weight": "light",
+      "stability": "stable"
+    },
+    {
+      "id": "git-rules",
+      "title": "Git discipline",
+      "description": "Branching, commit scope, and the actions that need a human's explicit yes.",
+      "targets": ["claude", "claude-project", "codex", "cursor", "opencode", "gemini", "zed"],
+      "packs": ["rule/git-discipline"],
+      "dependsOn": ["core-rules"],
+      "default": true,
+      "weight": "light",
+      "stability": "stable"
+    },
+    {
+      "id": "quality-workflow",
+      "title": "Quality workflow",
+      "description": "Test-first loop plus the verification ladder that stops a passing build being mistaken for a working feature.",
+      "targets": ["claude", "claude-project", "codex"],
+      "packs": ["skill/tdd-loop", "skill/verification-loop"],
+      "dependsOn": ["core-rules"],
+      "default": true,
+      "weight": "medium",
+      "stability": "stable"
+    },
+    {
+      "id": "review-crew",
+      "title": "Review crew",
+      "description": "Reviewer and test-writer agents with the commands that drive them.",
+      "targets": ["claude", "claude-project", "opencode"],
+      "packs": ["agent/code-reviewer", "agent/test-writer", "command/review"],
+      "dependsOn": ["core-rules"],
+      "weight": "medium",
+      "stability": "stable"
+    },
+    {
+      "id": "planning",
+      "title": "Planning",
+      "description": "Plan-before-code command and the context budgeting skill that keeps long tasks tractable.",
+      "targets": ["claude", "claude-project", "codex", "opencode", "gemini", "zed"],
+      "packs": ["command/plan", "skill/context-budget"],
+      "weight": "light",
+      "stability": "stable"
+    },
+    {
+      "id": "security",
+      "title": "Security review",
+      "description": "Threat-class review skill for diffs that touch auth, input handling, paths or queries.",
+      "targets": ["claude", "claude-project", "codex"],
+      "packs": ["skill/security-review"],
+      "dependsOn": ["core-rules"],
+      "weight": "medium",
+      "stability": "stable"
+    },
+    {
+      "id": "safety-hooks",
+      "title": "Safety hooks",
+      "description": "Pre-execution guard that blocks irreversible shell commands and names the reversible alternative.",
+      "targets": ["claude", "claude-project"],
+      "packs": ["hook/guard-destructive-bash"],
+      "weight": "light",
+      "stability": "stable"
+    },
+    {
+      "id": "mcp-defaults",
+      "title": "MCP defaults",
+      "description": "Narrowly scoped MCP server definitions, one directory per entry.",
+      "targets": ["claude", "claude-project", "codex", "opencode", "gemini"],
+      "packs": ["mcp/filesystem-scoped"],
+      "weight": "light",
+      "stability": "preview"
+    }
+  ]
+}

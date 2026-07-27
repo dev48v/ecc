@@ -1,0 +1,42 @@
+{
+  "name": "ecc",
+  "version": "0.1.0",
+  "description": "Author agent knowledge once as packs, install it into any coding-agent harness, and prove later what is on disk.",
+  "license": "MIT",
+  "author": {
+    "name": "Devanshu Biswas",
+    "email": "dev48vb@gmail.com"
+  },
+  "keywords": [
+    "agents",
+    "skills",
+    "hooks",
+    "mcp",
+    "installer",
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "ecc": "bin/ecc.js"
+  },
+  "main": "src/index.js",
+  "files": [
+    "bin/",
+    "src/",
+    "packs/",
+    "presets/",
+    "schemas/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "schema": "node src/schema.js --write",
+    "schema:check": "node src/schema.js --check"
+  }
+}
